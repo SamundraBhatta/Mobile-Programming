@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>jQuery Animation</title>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+<style>
+
+.area{
+    width:800px;
+    height:500px;
+    border:2px solid black;
+    position:relative;
+}
+
+#box{
+    width:100px;
+    height:100px;
+    background:red;
+    position:absolute;
+    top:0;
+    left:0;
+}
+
+</style>
+</head>
+
+<body>
+
+<button id="btn">Click Here</button>
+
+<div class="area">
+    <div id="box"></div>
+</div>
+
+<script>
+
+$("#btn").click(function(){
+
+    $("#box").css("background","blue")
+    .animate({top:"400px"},1000,function(){
+
+        $(this).css("background","green")
+        .animate({left:"700px"},1000,function(){
+
+            $(this).css("background","orange")
+            .animate({top:"0px"},1000,function(){
+
+                $(this).css("background","purple")
+                .animate({left:"0px"},1000);
+
+            });
+
+        });
+
+    });
+
+});
+
+</script>
+
+</body>
+</html>
